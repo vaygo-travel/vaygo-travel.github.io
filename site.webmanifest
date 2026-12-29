@@ -1,7 +1,7 @@
 {
   "name": "VAYGO — Your World. Your Journey.",
   "short_name": "VAYGO",
-  "description": "Discover stays, flights, tours and experiences with VAYGO.",
+  "description": "Discover stays, tours, transfers, car rentals and travel packages across Laos with VAYGO.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F5F8FC",
