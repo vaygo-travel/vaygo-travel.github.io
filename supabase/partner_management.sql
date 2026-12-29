@@ -5,7 +5,7 @@ begin;
 
 alter table public.user_roles drop constraint if exists user_roles_role_check;
 alter table public.user_roles add constraint user_roles_role_check
-  check (role = any (array['customer','staff','admin','hotel_partner','service_provider']));
+  check (role = any (array['customer','ceo','staff','admin','hotel_partner','service_provider']));
 
 create table if not exists public.partner_accounts (
   id uuid primary key default gen_random_uuid(),
@@ -136,7 +136,7 @@ grant execute on function public.partner_booking_requests() to authenticated;
 create or replace function public.admin_assign_partner_member(p_partner_id uuid,p_email text)
 returns uuid language plpgsql security definer set search_path=''
 as $$
-declare v_user_id uuid; v_partner_type text; v_role text;
+declare v_user_id uuid; v_partner_type text; v_role text; v_existing_role text;
 begin
   if (select public.current_app_role()) <> 'admin' then
     raise exception 'Only VAYGO admins can assign partner accounts';
@@ -146,8 +146,12 @@ begin
   select id into v_user_id from auth.users where lower(email)=lower(trim(p_email)) limit 1;
   if v_user_id is null then raise exception 'No registered VAYGO account found for this email'; end if;
   v_role:=case when v_partner_type='hotel' then 'hotel_partner' else 'service_provider' end;
-  if exists(select 1 from public.user_roles where user_id=v_user_id and role in ('admin','staff')) then
-    raise exception 'Admin and staff accounts cannot be converted to partner accounts';
+  select ur.role into v_existing_role from public.user_roles as ur where ur.user_id=v_user_id;
+  if v_existing_role in ('ceo','admin','staff') then
+    raise exception 'CEO, admin and staff accounts cannot be converted to partner accounts';
+  end if;
+  if v_existing_role in ('hotel_partner','service_provider') and v_existing_role <> v_role then
+    raise exception 'This account already belongs to a different partner portal type';
   end if;
   insert into public.user_roles(user_id,role) values(v_user_id,v_role)
   on conflict(user_id) do update set role=excluded.role;
