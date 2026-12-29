@@ -105,4 +105,4 @@ $('refresh-payments').onclick=async()=>{await loadBanks();await loadManualPaymen
 
 db.auth.getSession().then(({data})=>{if(data.session)requireAdmin(data.session.user);});
 })();
-</script></body></html>
+</script><script src="auth-recovery.js"></script></body></html>
