@@ -7,4 +7,4 @@ Disallow: /staff.html
 Disallow: /hotel-portal.html
 Disallow: /provider-portal.html
 
-Sitemap: https://ontriplao-tech.github.io/vaygo/sitemap.xml
+Sitemap: https://vaygo-travel.github.io/sitemap.xml
