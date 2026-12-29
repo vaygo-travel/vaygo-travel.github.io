@@ -30,4 +30,4 @@ $('signout').onclick=async()=>{await db.auth.signOut();$('module-frame').src='ab
 db.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user);});
 db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){$('app-shell').hidden=true;$('login-screen').hidden=false;$('module-frame').src='about:blank';}});
 })();
-</script></body></html>
+</script><script src="auth-recovery.js"></script></body></html>
