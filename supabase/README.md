@@ -28,3 +28,10 @@ VAYGO currently accepts booking requests for manual review. Local providers must
 
 ## Booking request function
 Run `supabase/booking_rpc.sql` once in the Supabase SQL Editor. It creates a secure database function that derives prices from published products and creates pending, unpaid booking requests. The browser cannot mark bookings paid or confirmed through this function.
+
+
+## Production hardening
+
+After applying the CEO/staff, partner-management and partner-booking-response SQL, run `supabase/production_hardening.sql` last. It is safe to re-run and keeps the live RPC definitions aligned with this repository. It fixes CEO team-list ambiguity, prevents executive/staff accounts from being assigned to partner portals, deactivates partner memberships when company roles are changed or removed, and verifies partner portal roles inside partner booking RPCs.
+
+This hardening script has been applied to the connected VAYGO production database and its CEO team-list function has been verified.
