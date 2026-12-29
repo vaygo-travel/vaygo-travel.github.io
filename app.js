@@ -181,7 +181,7 @@ document.querySelector('.dialog-close').addEventListener('click',()=>account.clo
 account.addEventListener('click',e=>{if(e.target===account)account.close();});
 $('booking-dialog').querySelector('.booking-close').addEventListener('click',()=>$('booking-dialog').close());
 $('booking-dialog').addEventListener('click',e=>{if(e.target===$('booking-dialog'))$('booking-dialog').close();});
-$('account-switch').addEventListener('click',()=>{accountMode=accountMode==='signin'?'signup':'signin';$('account-title').textContent=accountMode==='signin'?'Sign in to VAYGO':'Create your VAYGO account';$('account-submit').textContent=accountMode==='signin'?'Sign in':'Create account';$('account-switch').textContent=accountMode==='signin'?'Create a new account':'I already have an account';$('account-password').autocomplete=accountMode==='signin'?'current-password':'new-password';});
+$('account-switch').addEventListener('click',()=>{accountMode=accountMode==='signin'?'signup':'signin';$('account-title').textContent=accountMode==='signin'?'Sign in to VAYGO':'Create your VAYGO account';$('account-submit').textContent=accountMode==='signin'?'Sign in':'Create account';$('account-switch').textContent=accountMode==='signin'?'Create a new account':'I already have an account';$('account-password').autocomplete=accountMode==='signin'?'current-password':'new-password';$('account-password').minLength=accountMode==='signup'?8:0;});
 async function loadBookings(){
  if(!db||!currentUser)return;
  const {data,error}=await db.from('bookings').select('id,booking_reference,status,payment_status,total,currency,travel_start,travel_end,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);
@@ -193,7 +193,7 @@ async function loadBookings(){
 }
 $('account-form').addEventListener('submit',async e=>{
  e.preventDefault();if(!db){$('account-feedback').textContent='Account service is unavailable. Please contact VAYGO.';return;}
- const email=$('account-email').value.trim(),password=$('account-password').value;$('account-feedback').textContent='Please wait…';
+ const email=$('account-email').value.trim(),password=$('account-password').value;if(accountMode==='signup'&&password.length<8){$('account-feedback').textContent='Use at least 8 characters for a new password.';return;}$('account-feedback').textContent='Please wait…';
  const result=accountMode==='signup'?await db.auth.signUp({email,password,options:{data:{full_name:''}}}):await db.auth.signInWithPassword({email,password});
  if(result.error){$('account-feedback').textContent=result.error.message;return;}
  if(accountMode==='signup'&&!result.data.session){$('account-feedback').textContent='Account created. Check your email to confirm, then sign in.';return;}
