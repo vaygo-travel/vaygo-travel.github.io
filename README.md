@@ -9,7 +9,7 @@ VAYGO is a multilingual travel booking-request platform focused on travel servic
 - Cloud White: `#F5F8FC`
 
 ## Public website
-https://ontriplao-tech.github.io/on-tour-laos/
+https://vaygo-travel.github.io/
 
 ## Customer features
 - Responsive mobile and desktop experience
