@@ -44,6 +44,8 @@ Database setup scripts:
 - `supabase/booking_rpc.sql` — secure pending booking-request RPC
 - `supabase/operations_upgrade.sql` — operational cost snapshots and booking audit history
 - `supabase/manual_bank_payments.sql` — bank accounts, manual payment submissions, QR storage and private payment-proof storage policies
+- `supabase/ceo_staff_cms.sql` and `supabase/partner_management.sql` — CEO, staff and separate hotel/provider access
+- `supabase/partner_booking_response_workflow.sql` and `supabase/production_hardening.sql` — partner responses and final production access hardening
 
 Run the SQL scripts in Supabase SQL Editor in the order required by the project setup and apply the latest versions when they are updated. The first administrator must be promoted deliberately using their own verified Supabase Auth user UUID. Do not guess or reuse another person's UUID.
 
