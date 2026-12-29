@@ -19,7 +19,7 @@
     button.style.cssText='display:block;margin:12px 0 0;padding:0;border:0;background:transparent;color:#2877d4;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer';
     if(item.switcher){
       const switcher=document.querySelector(item.switcher);
-      button.hidden=!!(switcher&&switcher.textContent.includes('Create a new account'));
+      button.hidden=!!(switcher&&switcher.textContent.includes('I already have an account'));
       switcher?.addEventListener('click',()=>{button.hidden=switcher.textContent.includes('I already have an account');});
     }
     button.addEventListener('click',async()=>{
