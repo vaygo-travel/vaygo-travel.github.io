@@ -25,4 +25,47 @@ on all tables in schema public from anon;
 revoke truncate, trigger, references
 on all tables in schema public from authenticated;
 
+
+-- CEO uses the same executive admin capability for VAYGO media uploads.
+-- Use the role helper so the CEO role (mapped to admin) is authorized too.
+drop policy if exists "VAYGO media authenticated upload" on storage.objects;
+create policy "VAYGO media authenticated upload"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'vaygo-media'
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or (select public.current_app_role()) = 'admin'
+  )
+);
+
+drop policy if exists "VAYGO media owner or admin delete" on storage.objects;
+create policy "VAYGO media owner or admin delete"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'vaygo-media'
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or (select public.current_app_role()) = 'admin'
+  )
+);
+
+drop policy if exists "VAYGO media owner or admin update" on storage.objects;
+create policy "VAYGO media owner or admin update"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'vaygo-media'
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or (select public.current_app_role()) = 'admin'
+  )
+)
+with check (
+  bucket_id = 'vaygo-media'
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or (select public.current_app_role()) = 'admin'
+  )
+);
+
 commit;
