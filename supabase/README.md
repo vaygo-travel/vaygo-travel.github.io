@@ -35,3 +35,8 @@ Run `supabase/booking_rpc.sql` once in the Supabase SQL Editor. It creates a sec
 After applying the CEO/staff, partner-management and partner-booking-response SQL, run `supabase/production_hardening.sql` last. It is safe to re-run and keeps the live RPC definitions aligned with this repository. It fixes CEO team-list ambiguity, prevents executive/staff accounts from being assigned to partner portals, deactivates partner memberships when company roles are changed or removed, and verifies partner portal roles inside partner booking RPCs.
 
 This hardening script has been applied to the connected VAYGO production database and its CEO team-list function has been verified.
+
+
+## Additional production security hardening
+
+After the existing production hardening script, run `supabase/security_privilege_hardening.sql` in the Supabase SQL Editor. This script pins the current role helper and auth/payment trigger functions to an empty search path, removes the obsolete direct customer booking INSERT policy (customer requests use the validated `create_booking` RPC), removes anonymous write privileges from public tables, and removes TRUNCATE/TRIGGER/REFERENCES privileges from the authenticated API role. These changes were applied to the connected production database on 2026-12-30 and verified against the effective role privileges. The script is safe to re-run.
