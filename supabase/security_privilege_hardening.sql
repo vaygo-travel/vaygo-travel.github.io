@@ -1,0 +1,28 @@
+-- VAYGO production security hardening applied on 2026-12-30.
+-- Safe to re-run. Keep this file aligned with the live Supabase project.
+
+begin;
+
+-- Pin SECURITY DEFINER helpers and trigger functions to an empty search_path.
+-- Their definitions use schema-qualified object names.
+alter function public.current_app_role() set search_path = '';
+alter function public.handle_new_user() set search_path = '';
+alter function public.log_booking_status_change() set search_path = '';
+alter function public.mark_manual_payment_pending() set search_path = '';
+alter function public.sync_manual_payment_status() set search_path = '';
+alter function public.validate_manual_payment_submission() set search_path = '';
+
+-- Customers create booking requests only through the validated create_booking RPC.
+-- Staff/admin continue to manage booking rows through their existing RLS policy.
+drop policy if exists "Customers create own bookings" on public.bookings;
+
+-- Anonymous visitors need public catalogue/site reads, not write access to the
+-- exposed public schema. Signed-in application workflows retain their RLS-guarded
+-- DML privileges. Remove non-application privileges from both API roles.
+revoke insert, update, delete, truncate, trigger, references
+on all tables in schema public from anon;
+
+revoke truncate, trigger, references
+on all tables in schema public from authenticated;
+
+commit;
