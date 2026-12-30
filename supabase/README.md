@@ -40,3 +40,5 @@ This hardening script has been applied to the connected VAYGO production databas
 ## Additional production security hardening
 
 After the existing production hardening script, run `supabase/security_privilege_hardening.sql` in the Supabase SQL Editor. This script pins the current role helper and auth/payment trigger functions to an empty search path, removes the obsolete direct customer booking INSERT policy (customer requests use the validated `create_booking` RPC), removes anonymous write privileges from public tables, and removes TRUNCATE/TRIGGER/REFERENCES privileges from the authenticated API role. These changes were applied to the connected production database on 2026-12-30 and verified against the effective role privileges. The script is safe to re-run.
+
+The same hardening script also aligns the `vaygo-media` Storage upload/update/delete policies with `public.current_app_role()`, so the CEO role (which maps to admin for operational permissions) can upload and manage homepage images in the CEO content editor while ordinary users remain restricted to their own media.
