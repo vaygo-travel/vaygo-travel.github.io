@@ -26,6 +26,22 @@ revoke truncate, trigger, references
 on all tables in schema public from authenticated;
 
 
+-- Private operational/customer records are not part of the anonymous catalogue.
+-- Remove even SELECT privilege; RLS remains an additional layer for signed-in users.
+revoke select on table
+  public.audit_logs,
+  public.booking_items,
+  public.bookings,
+  public.partner_accounts,
+  public.partner_members,
+  public.payment_submissions,
+  public.payment_transactions,
+  public.profiles,
+  public.user_roles
+from anon;
+
+
+
 -- CEO uses the same executive admin capability for VAYGO media uploads.
 -- Use the role helper so the CEO role (mapped to admin) is authorized too.
 drop policy if exists "VAYGO media authenticated upload" on storage.objects;
