@@ -1,6 +1,6 @@
 # VAYGO — Your World. Your Journey.
 
-VAYGO is a multilingual travel booking-request platform focused on travel services in Laos. Customers worldwide can discover services and submit booking requests; the VAYGO operations team checks availability and coordinates fulfilment with local providers.
+VAYGO is an independent, company-operated travel booking-request platform focused on travel services in Laos. Customers worldwide can discover VAYGO-managed services and submit booking requests. The VAYGO team controls the catalog, prices, availability checks and booking fulfilment.
 
 ## Brand
 - Deep Navy: `#101F3A`
@@ -26,7 +26,7 @@ https://vaygo-travel.github.io/
 - Upload payment proof images (PNG/JPG/WEBP, maximum 5 MB) or provide a shareable image URL
 - Optional transfer reference / transaction ID
 
-**VAYGO does not sell or book flight tickets.** Supplier availability and final booking confirmation are checked by the VAYGO team; catalog listings must not be represented as live third-party inventory or instant confirmation.
+**VAYGO does not sell or book flight tickets.** VAYGO checks availability and final booking confirmation internally; catalog listings must not be represented as live inventory or instant confirmation.
 
 ## Admin features
 - Manage destinations and travel products
@@ -44,8 +44,10 @@ Database setup scripts:
 - `supabase/booking_rpc.sql` — secure pending booking-request RPC
 - `supabase/operations_upgrade.sql` — operational cost snapshots and booking audit history
 - `supabase/manual_bank_payments.sql` — bank accounts, manual payment submissions, QR storage and private payment-proof storage policies
-- `supabase/ceo_staff_cms.sql` and `supabase/partner_management.sql` — CEO, staff and separate hotel/provider access
-- `supabase/partner_booking_response_workflow.sql` and `supabase/production_hardening.sql` — partner responses and final production access hardening
+- `supabase/ceo_staff_cms.sql` — CEO and staff access, team management and website content management
+- `supabase/production_hardening.sql` — production access hardening
+
+Partner-management SQL and tables are retained for possible future development but are not part of the current VAYGO website or company workflows.
 
 Run the SQL scripts in Supabase SQL Editor in the order required by the project setup and apply the latest versions when they are updated. The first administrator must be promoted deliberately using their own verified Supabase Auth user UUID. Do not guess or reuse another person's UUID.
 
