@@ -11,19 +11,17 @@
 (()=>{const cfg=window.VAYGO_SUPABASE_CONFIG||{},db=window.supabase?.createClient(cfg.url,cfg.anonKey),$=id=>document.getElementById(id);if(!db){$('login-error').textContent='Supabase configuration is missing.';return;}
 const modules={
  ceo:{label:'CEO Office',desc:'Company leadership, team access and website content',url:'ceo.html',icon:'♛',roles:['ceo']},
- admin:{label:'Operations Admin',desc:'Bookings, customers, catalog, payments and partners',url:'admin.html',icon:'▦',roles:['ceo','admin']},
+ admin:{label:'Operations Admin',desc:'Bookings, customers, company catalog and payments',url:'admin.html',icon:'▦',roles:['ceo','admin']},
  staff:{label:'Staff Workspace',desc:'Daily booking operations and assigned tasks',url:'staff.html',icon:'▣',roles:['ceo','staff']},
- hotels:{label:'Hotel Partners',desc:'Hotel listings, room inventory and rates',url:'hotel-portal.html',icon:'⌂',roles:['ceo','admin','hotel_partner']},
- providers:{label:'Service Providers',desc:'Tours, transfers, car rental and availability',url:'provider-portal.html',icon:'◇',roles:['ceo','admin','service_provider']},
  website:{label:'Public Website',desc:'Preview the VAYGO customer experience',url:'index.html',icon:'↗',roles:['ceo','admin','staff']}
 };
 let role=null;
 function showModule(key){const m=modules[key];if(!m||!m.roles.includes(role))return;$('module-title').textContent=m.label;$('module-desc').textContent=m.desc;$('module-frame').src=m.url;$('module-frame').title=m.label;document.querySelectorAll('.navbtn[data-module]').forEach(b=>b.classList.toggle('active',b.dataset.module===key));}
-async function enter(user){const {data,error}=await db.from('user_roles').select('role').eq('user_id',user.id).maybeSingle();if(error){$('login-error').textContent=error.message;return;}role=data?.role;if(!['ceo','admin','staff','hotel_partner','service_provider'].includes(role)){$('login-error').textContent='This account has no company workspace access. Ask the CEO to assign a role.';await db.auth.signOut();return;}
+async function enter(user){const {data,error}=await db.from('user_roles').select('role').eq('user_id',user.id).maybeSingle();if(error){$('login-error').textContent=error.message;return;}role=data?.role;if(!['ceo','admin','staff'].includes(role)){$('login-error').textContent='This account has no company workspace access. Ask the CEO to assign a role.';await db.auth.signOut();return;}
 $('login-screen').hidden=true;$('app-shell').hidden=false;$('side-user').textContent=user.email;$('role-chip').textContent=role.toUpperCase();
-const nav=$('nav-items');nav.replaceChildren();const keys=role==='ceo'?['ceo','admin','staff','hotels','providers','website']:role==='admin'?['admin','hotels','providers','website']:role==='staff'?['staff','website']:role==='hotel_partner'?['hotels']:['providers'];
+const nav=$('nav-items');nav.replaceChildren();const keys=role==='ceo'?['ceo','admin','staff','website']:role==='admin'?['admin','website']:['staff','website'];
 keys.forEach(k=>{const m=modules[k],b=document.createElement('button');b.className='navbtn';b.dataset.module=k;b.type='button';b.innerHTML='<span aria-hidden="true"></span><span></span>';b.children[0].textContent=m.icon;b.children[1].textContent=m.label;b.onclick=()=>showModule(k);nav.append(b);});
-showModule(role==='ceo'?'ceo':role==='admin'?'admin':role==='staff'?'staff':role==='hotel_partner'?'hotels':'providers');
+showModule(role==='ceo'?'ceo':role==='admin'?'admin':'staff');
 }
 $('login-form').onsubmit=async e=>{e.preventDefault();$('login-error').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('login-email').value.trim(),password:$('login-password').value});if(error){$('login-error').textContent=error.message;return;}await enter(data.user);};
 $('signout').onclick=async()=>{await db.auth.signOut();$('module-frame').src='about:blank';$('app-shell').hidden=true;$('login-screen').hidden=false;$('login-password').value='';};
